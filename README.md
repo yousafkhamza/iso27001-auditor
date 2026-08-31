@@ -13,6 +13,8 @@ the scan itself.
 **→ See [`ACCESS.md`](./ACCESS.md) for exactly which IAM permissions this
 tool needs and why — read this before attaching a policy.**
 
+**→ [View the project site](https://yousafkhamza.github.io/iso27001-auditor/)**
+
 ## Quickstart
 
 ```bash

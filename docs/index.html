@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iso27001-auditor — an inspection drawing of your AWS account</title>
+<meta name="description" content="Read-only AWS scanner that checks EC2, RDS, EKS, ECS, and a dozen other services against ISO 27001 Annex A controls, and marks up the account like a set of inspection drawings.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="gridpaper" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="mark" href="#top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M6 11.5L9.5 15L16 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>iso27001-auditor</span>
+    </a>
+    <nav>
+      <a href="https://github.com/yousafkhamza/iso27001-auditor">Source</a>
+      <a href="https://github.com/yousafkhamza/iso27001-auditor/blob/main/ACCESS.md">Access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>An inspection drawing<br>of your AWS account.</h1>
+      <p class="lede">
+        iso27001-auditor scans EC2, RDS, EKS, ECS, IAM, S3, and a dozen other
+        services from one read-only role, then marks up the account the way
+        an inspector marks up a drawing — pass, warn, fail, with the fix
+        noted right on the sheet.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/yousafkhamza/iso27001-auditor">View on GitHub</a>
+        <a class="btn btn-ghost" href="#quickstart">Run it</a>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-label="Diagram of the AWS account showing inspection stamps on EC2, RDS, EKS, S3, and IAM">
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <svg class="schematic" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img">
+        <title>Schematic of an AWS account with inspection stamps</title>
+
+        <!-- connective drawing lines -->
+        <g class="wires" fill="none" stroke="#9FC0DE" stroke-width="1.2">
+          <path d="M120 90 L120 140"/>
+          <path d="M120 190 L120 240"/>
+          <path d="M120 290 L120 340"/>
+          <path d="M280 90 L280 340" stroke-dasharray="2 5"/>
+          <path d="M280 90 L440 90"/>
+          <path d="M280 210 L440 210"/>
+          <path d="M280 340 L440 340"/>
+        </g>
+
+        <!-- nodes: left column -->
+        <g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#0B2E59">
+          <g class="node">
+            <rect x="60" y="60" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="120" y="81" text-anchor="middle">EC2</text>
+          </g>
+          <g class="node">
+            <rect x="60" y="160" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="120" y="181" text-anchor="middle">RDS</text>
+          </g>
+          <g class="node">
+            <rect x="60" y="260" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="120" y="281" text-anchor="middle">EKS</text>
+          </g>
+
+          <!-- center node -->
+          <g class="node">
+            <rect x="220" y="185" width="120" height="34" rx="2" fill="#0B2E59" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="280" y="206" text-anchor="middle" fill="#F4F8FC">Account</text>
+          </g>
+
+          <!-- right column -->
+          <g class="node">
+            <rect x="380" y="73" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="440" y="94" text-anchor="middle">S3</text>
+          </g>
+          <g class="node">
+            <rect x="380" y="193" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="440" y="214" text-anchor="middle">IAM</text>
+          </g>
+          <g class="node">
+            <rect x="380" y="323" width="120" height="34" rx="2" fill="#F4F8FC" stroke="#0B2E59" stroke-width="1.3"/>
+            <text x="440" y="344" text-anchor="middle">KMS</text>
+          </g>
+        </g>
+
+        <!-- inspection stamps, animated in on load -->
+        <g class="stamps" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600">
+          <g transform="translate(180 55)">
+            <g class="stamp" style="--d:0s; --r:-8deg;">
+              <circle r="17" fill="none" stroke="#1F9D6B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#1F9D6B">PASS</text>
+            </g>
+          </g>
+          <g transform="translate(180 155)">
+            <g class="stamp" style="--d:0.12s; --r:6deg;">
+              <circle r="17" fill="none" stroke="#C98A1B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#C98A1B">WARN</text>
+            </g>
+          </g>
+          <g transform="translate(180 255)">
+            <g class="stamp" style="--d:0.24s; --r:-4deg;">
+              <circle r="17" fill="none" stroke="#E3452B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#E3452B">FAIL</text>
+            </g>
+          </g>
+          <g transform="translate(360 68)">
+            <g class="stamp" style="--d:0.36s; --r:5deg;">
+              <circle r="17" fill="none" stroke="#1F9D6B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#1F9D6B">PASS</text>
+            </g>
+          </g>
+          <g transform="translate(360 188)">
+            <g class="stamp" style="--d:0.48s; --r:-6deg;">
+              <circle r="17" fill="none" stroke="#C98A1B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#C98A1B">WARN</text>
+            </g>
+          </g>
+          <g transform="translate(360 318)">
+            <g class="stamp" style="--d:0.6s; --r:7deg;">
+              <circle r="17" fill="none" stroke="#1F9D6B" stroke-width="2"/>
+              <text text-anchor="middle" dy="4" fill="#1F9D6B">PASS</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <p class="hero-panel-caption">18 controls checked · one read-only role</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>What it checks</h2>
+    <p class="section-intro">
+      Eighteen controls across every service a typical AWS footprint runs.
+      A service you're not using shows a clean informational line, not a
+      false failure.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Control</th><th>Covers</th><th>Checks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A.5.15 / A.5.17</td><td>Access &amp; authentication</td><td>Root/IAM MFA, password policy, stale keys</td></tr>
+          <tr><td>A.8.24</td><td>Cryptography</td><td>EBS/RDS/S3 encryption, KMS rotation</td></tr>
+          <tr><td>A.8.16</td><td>Monitoring</td><td>CloudTrail, GuardDuty, VPC Flow Logs</td></tr>
+          <tr><td>A.8.9</td><td>Configuration management</td><td>AWS Config recorder status</td></tr>
+          <tr><td>A.8.12</td><td>Data leakage prevention</td><td>S3 public access, open security groups</td></tr>
+          <tr><td>A.8.13</td><td>Backup</td><td>RDS retention, AWS Backup coverage</td></tr>
+          <tr><td>A.8.20</td><td>Network hardening</td><td>IMDSv2, public IP exposure</td></tr>
+          <tr><td>EKS / ECS</td><td>Container platforms</td><td>Control-plane logging, privileged tasks, secrets encryption</td></tr>
+          <tr><td>ECR</td><td>Registry hardening</td><td>Scan-on-push, encryption type, tag immutability</td></tr>
+          <tr><td>ElastiCache / RDS</td><td>Data stores</td><td>Encryption, public access, deletion protection</td></tr>
+          <tr><td>DynamoDB / Lambda</td><td>Serverless</td><td>Encryption type, point-in-time recovery, public function URLs</td></tr>
+          <tr><td>SQS / SNS / EFS</td><td>Messaging &amp; storage</td><td>Encryption at rest</td></tr>
+          <tr><td>SecretsManager / ACM</td><td>Secrets &amp; certificates</td><td>Rotation status, certificate expiry</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="quickstart">
+    <h2>Get it running</h2>
+    <p class="section-intro">
+      One machine, one read-only role. Nothing installed in your account.
+    </p>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <div>
+          <p class="step-title">Attach a read-only role</p>
+          <p>The AWS-managed <code>SecurityAudit</code> policy covers everything the scan needs. See <a href="https://github.com/yousafkhamza/iso27001-auditor/blob/main/ACCESS.md">ACCESS.md</a> for the exact action list if you'd rather hand-roll it.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <div>
+          <p class="step-title">Install and run</p>
+          <pre><code>pip install -r requirements.txt --break-system-packages
+python3 iso27001_auditor.py --regions us-east-1,eu-central-1 --out ./report</code></pre>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <div>
+          <p class="step-title">Read the sheet</p>
+          <p>Open <code>./report/iso27001-report.html</code>. Every failing or warning control includes a fix, not just a red status. Exit code is <code>1</code> on any failure — wire it into CI for continuous checking.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel panel-split">
+    <div>
+      <h2>Two roles, not one</h2>
+      <p>
+        The scan itself never needs write access. A second, separately
+        scoped role is only required if you use the optional S3 push to
+        publish the report — and even then it's limited to one bucket
+        prefix, not account-wide S3 access.
+      </p>
+      <a class="link-inline" href="https://github.com/yousafkhamza/iso27001-auditor/blob/main/ACCESS.md">Read the full access breakdown</a>
+    </div>
+    <div class="mini-table">
+      <div class="mini-row">
+        <span class="mini-label">Audit role</span>
+        <span class="mini-value">Read-only, account-wide</span>
+      </div>
+      <div class="mini-row">
+        <span class="mini-label">S3 push role</span>
+        <span class="mini-value">Write, one bucket prefix</span>
+      </div>
+      <div class="mini-row">
+        <span class="mini-label">Anything else</span>
+        <span class="mini-value">Not required</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="titleblock">
+  <div class="titleblock-inner">
+    <div class="tb-cell tb-wide">
+      <span class="tb-label">Project</span>
+      <span class="tb-value">iso27001-auditor</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Author</span>
+      <span class="tb-value">Yousaf Hamza</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">License</span>
+      <span class="tb-value">MIT</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Scale</span>
+      <span class="tb-value">N/A</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Source</span>
+      <span class="tb-value"><a href="https://github.com/yousafkhamza/iso27001-auditor">github.com/yousafkhamza/iso27001-auditor</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
