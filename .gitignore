@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tool output — reports contain account-specific findings, never commit them
+report/
+iso27001-report/
+*.iso27001-report.html
+*.iso27001-report.json
+open-report-link.html
