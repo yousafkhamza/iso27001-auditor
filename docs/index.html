@@ -44,6 +44,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/yousafkhamza/iso27001-auditor">View on GitHub</a>
+        <a class="btn btn-ghost" href="https://codeload.github.com/yousafkhamza/iso27001-auditor/zip/refs/tags/v1.0.0">Download ZIP (v1.0.0)</a>
         <a class="btn btn-ghost" href="#quickstart">Run it</a>
       </div>
     </div>
@@ -187,20 +188,35 @@
       <li>
         <span class="step-num">1</span>
         <div>
-          <p class="step-title">Attach a read-only role</p>
-          <p>The AWS-managed <code>SecurityAudit</code> policy covers everything the scan needs. See <a href="https://github.com/yousafkhamza/iso27001-auditor/blob/main/ACCESS.md">ACCESS.md</a> for the exact action list if you'd rather hand-roll it.</p>
+          <p class="step-title">Get the code</p>
+          <p>Pulls the latest tagged release (a fixed snapshot, not the moving <code>main</code> branch):</p>
+          <pre><code>curl -L -o iso27001-auditor.zip \
+  https://codeload.github.com/yousafkhamza/iso27001-auditor/zip/refs/tags/v1.0.0
+unzip iso27001-auditor.zip && cd iso27001-auditor-1.0.0</code></pre>
+          <p>Or, if you have git: <code>git clone --branch v1.0.0 https://github.com/yousafkhamza/iso27001-auditor.git</code></p>
         </div>
       </li>
       <li>
         <span class="step-num">2</span>
         <div>
-          <p class="step-title">Install and run</p>
-          <pre><code>pip install -r requirements.txt --break-system-packages
-python3 iso27001_auditor.py --regions us-east-1,eu-central-1 --out ./report</code></pre>
+          <p class="step-title">Attach a read-only role</p>
+          <p>The AWS-managed <code>SecurityAudit</code> policy covers everything the scan needs. See <a href="https://github.com/yousafkhamza/iso27001-auditor/blob/main/ACCESS.md">ACCESS.md</a> for the exact action list if you'd rather hand-roll it.</p>
         </div>
       </li>
       <li>
         <span class="step-num">3</span>
+        <div>
+          <p class="step-title">Install and run</p>
+          <pre><code>pip install -r requirements.txt
+# add --break-system-packages only if pip refuses with
+# "externally-managed-environment" (common on newer Debian/Ubuntu):
+#   pip install -r requirements.txt --break-system-packages
+
+python3 iso27001_auditor.py --regions us-east-1,eu-central-1 --out ./report</code></pre>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">4</span>
         <div>
           <p class="step-title">Read the sheet</p>
           <p>Open <code>./report/iso27001-report.html</code>. Every failing or warning control includes a fix, not just a red status. Exit code is <code>1</code> on any failure — wire it into CI for continuous checking.</p>
@@ -251,6 +267,10 @@ python3 iso27001_auditor.py --regions us-east-1,eu-central-1 --out ./report</cod
     <div class="tb-cell">
       <span class="tb-label">License</span>
       <span class="tb-value">MIT</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Rev</span>
+      <span class="tb-value"><a href="https://github.com/yousafkhamza/iso27001-auditor/releases">v1.0.0</a></span>
     </div>
     <div class="tb-cell">
       <span class="tb-label">Scale</span>
